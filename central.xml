@@ -1,0 +1,56 @@
+<CentralDeInformacoes>
+  <todosOsAlunos>
+    <Aluno>
+      <nome>Eriky</nome>
+      <sexo>MASCULINO</sexo>
+      <matricula>1234</matricula>
+      <email>deverikyfarias@gmail.com</email>
+      <senha>1234</senha>
+    </Aluno>
+  </todosOsAlunos>
+  <todosOsEditais>
+    <Edital>
+      <id>1763513224275</id>
+      <numero>01/2025</numero>
+      <dataInicio>2025-12-05</dataInicio>
+      <dataFim>2025-12-06</dataFim>
+      <disciplinas>
+        <Disciplina>
+          <nome>POO</nome>
+          <vagas>2</vagas>
+          <inscritos/>
+        </Disciplina>
+      </disciplinas>
+    </Edital>
+    <Edital>
+      <id>1763513277699</id>
+      <numero>02/2025</numero>
+      <dataInicio>2025-11-17</dataInicio>
+      <dataFim>2025-11-19</dataFim>
+      <disciplinas>
+        <Disciplina>
+          <nome>BD1</nome>
+          <vagas>1</vagas>
+          <inscritos>
+            <Aluno reference="../../../../../../todosOsAlunos/Aluno"/>
+          </inscritos>
+        </Disciplina>
+      </disciplinas>
+    </Edital>
+    <Edital>
+      <id>1763513460105</id>
+      <numero>03/2025</numero>
+      <dataInicio>2025-11-17</dataInicio>
+      <dataFim>2025-11-18</dataFim>
+      <disciplinas>
+        <Disciplina>
+          <nome>BD2</nome>
+          <vagas>2</vagas>
+          <inscritos>
+            <Aluno reference="../../../../../../todosOsAlunos/Aluno"/>
+          </inscritos>
+        </Disciplina>
+      </disciplinas>
+    </Edital>
+  </todosOsEditais>
+</CentralDeInformacoes>
