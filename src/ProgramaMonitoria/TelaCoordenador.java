@@ -22,7 +22,6 @@ public class TelaCoordenador extends JPanel {
 
         setLayout(new BorderLayout());
 
-        // --- Barra Superior (Boas Vindas + Logout) ---
         JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         topPanel.add(new JLabel("Olá, Coordenador " + coord.getNome()));
         JButton btnLogout = new JButton("Sair");
@@ -30,18 +29,15 @@ public class TelaCoordenador extends JPanel {
         topPanel.add(btnLogout);
         add(topPanel, BorderLayout.NORTH);
 
-        // --- Centro (Lista de Editais) ---
-        // Configuração da Tabela
         String[] colunas = {"ID", "Início", "Fim", "Disciplinas", "Status"};
         modeloTabela = new DefaultTableModel(colunas, 0) {
-            @Override // Impede edição direta na célula
+            @Override 
             public boolean isCellEditable(int row, int column) { return false; }
         };
         tabelaEditais = new JTable(modeloTabela);
         JScrollPane scrollPane = new JScrollPane(tabelaEditais);
         add(scrollPane, BorderLayout.CENTER);
 
-        // --- Barra Inferior (Ações) ---
         JPanel bottomPanel = new JPanel();
         JButton btnNovo = new JButton("Novo Edital");
         JButton btnDetalhes = new JButton("Ver Detalhes / Resultados");
@@ -57,7 +53,7 @@ public class TelaCoordenador extends JPanel {
     }
 
     private void atualizarTabela() {
-        modeloTabela.setRowCount(0); // Limpa tabela
+        modeloTabela.setRowCount(0); 
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         
         for (Edital e : sistema.getEditais()) {
@@ -65,20 +61,18 @@ public class TelaCoordenador extends JPanel {
                 e.getId(),
                 e.getDataInicio().format(dtf),
                 e.getDataFim().format(dtf),
-                e.getDisciplinas().size(), // Qtd disciplinas
-                "Aberto" // Simplificação. Idealmente verificar data
+                e.getDisciplinas().size(), 
+                "Aberto" 
             };
             modeloTabela.addRow(linha);
         }
     }
 
-    // --- Lógica de Criação de Edital (Requisito 4) ---
     private void abrirDialogoNovoEdital() {
         JDialog d = new JDialog((Frame) SwingUtilities.getWindowAncestor(this), "Novo Edital", true);
         d.setLayout(new BorderLayout());
         d.setSize(500, 400);
 
-        // Formulário básico
         JPanel formPanel = new JPanel(new GridLayout(4, 2));
         JTextField txtInicio = new JTextField("01/02/2025");
         JTextField txtFim = new JTextField("20/02/2025");
@@ -90,7 +84,6 @@ public class TelaCoordenador extends JPanel {
         formPanel.add(new JLabel("Peso CRE (0.0 - 1.0):")); formPanel.add(txtPesoCre);
         formPanel.add(new JLabel("Peso Nota (0.0 - 1.0):")); formPanel.add(txtPesoNota);
 
-        // Lista de Disciplinas (Armazenadas temporariamente antes de salvar)
         List<Disciplina> disciplinasTemp = new ArrayList<>();
         DefaultListModel<String> listModel = new DefaultListModel<>();
         JList<String> listDisciplinas = new JList<>(listModel);
@@ -101,7 +94,6 @@ public class TelaCoordenador extends JPanel {
         
         JButton btnAddDisc = new JButton("Adicionar Disciplina");
         btnAddDisc.addActionListener(ev -> {
-            // Popup para criar disciplina
             JPanel p = new JPanel(new GridLayout(3, 2));
             JTextField tNome = new JTextField();
             JTextField tVagasR = new JTextField("1");
@@ -125,7 +117,6 @@ public class TelaCoordenador extends JPanel {
         });
         discPanel.add(btnAddDisc, BorderLayout.SOUTH);
 
-        // Botão Salvar Edital
         JButton btnSalvar = new JButton("Publicar Edital");
         btnSalvar.addActionListener(ev -> {
             try {
@@ -137,7 +128,6 @@ public class TelaCoordenador extends JPanel {
 
                 Edital novoEdital = new Edital(inicio, fim, pCre, pNota);
                 
-                // Adiciona as disciplinas criadas ao edital
                 for (Disciplina disc : disciplinasTemp) {
                     novoEdital.adicionarDisciplina(disc);
                 }
@@ -165,22 +155,17 @@ public class TelaCoordenador extends JPanel {
             return;
         }
         
-        // Recupera o edital selecionado
         Edital edital = sistema.getEditais().get(row);
         
-        // Cria um diálogo para mostrar os inscritos
         JDialog d = new JDialog((Frame) SwingUtilities.getWindowAncestor(this), "Gerenciar Inscritos", true);
         d.setSize(600, 400);
         d.setLayout(new BorderLayout());
 
-        // Modelo da tabela de inscritos
         String[] colunas = {"Aluno", "Email", "Disciplina", "Pontuação"};
         DefaultTableModel modelInscritos = new DefaultTableModel(colunas, 0) {
             public boolean isCellEditable(int row, int col) { return false; }
         };
         
-        // Preenche a tabela com os dados reais
-        // Se o edital ainda não foi processado, a pontuação será 0.0, mas os alunos aparecem
         for (Inscricao i : edital.getInscricoes()) {
             Object[] linha = {
                 i.getAluno().getNome(),
@@ -194,18 +179,15 @@ public class TelaCoordenador extends JPanel {
         JTable tableInscritos = new JTable(modelInscritos);
         d.add(new JScrollPane(tableInscritos), BorderLayout.CENTER);
 
-        // --- Painel de Botões ---
         JPanel btnPanel = new JPanel();
         
-        // Botão 1: Calcular Resultado (Já tínhamos esse conceito)
         JButton btnCalcular = new JButton("Calcular Resultados");
         btnCalcular.addActionListener(e -> {
             edital.processarResultados();
-            d.dispose(); // Fecha para reabrir atualizado (ou poderia atualizar o model)
-            verDetalhesEdital(); // Reabre atualizado
+            d.dispose(); 
+            verDetalhesEdital(); 
         });
 
-        // Botão 2: Enviar E-mail (Requisito 8.3 e 14)
         JButton btnEmail = new JButton("Contatar Aluno");
         btnEmail.addActionListener(e -> {
             int selectedRow = tableInscritos.getSelectedRow();
@@ -214,22 +196,19 @@ public class TelaCoordenador extends JPanel {
                 return;
             }
 
-            // Pega o email da tabela (Coluna 1)
             String emailAluno = (String) modelInscritos.getValueAt(selectedRow, 1);
             String nomeAluno = (String) modelInscritos.getValueAt(selectedRow, 0);
 
-            // Abre caixa para escrever a mensagem
             String mensagem = JOptionPane.showInputDialog(d, 
                     "Escreva a mensagem para " + nomeAluno + ":", 
                     "Enviar E-mail", JOptionPane.PLAIN_MESSAGE);
 
             if (mensagem != null && !mensagem.trim().isEmpty()) {
                 try {
-                    // Chama nossa classe de serviço
                     ServicoEmail.enviarEmail(emailAluno, "Comunicado Monitoria", mensagem);
                     JOptionPane.showMessageDialog(d, "E-mail enviado com sucesso!");
                 } catch (Exception ex) {
-                    ex.printStackTrace(); // Útil para ver erro no console da IDE
+                    ex.printStackTrace(); 
                     JOptionPane.showMessageDialog(d, "Erro ao enviar: " + ex.getMessage() + 
                             "\nVerifique se configurou a Senha de App corretamente.");
                 }

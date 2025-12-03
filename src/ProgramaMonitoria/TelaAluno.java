@@ -19,7 +19,6 @@ public class TelaAluno extends JPanel {
 
         setLayout(new BorderLayout());
 
-        // Header
         JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         topPanel.add(new JLabel("Aluno: " + aluno.getNome() + " | Matrícula: " + aluno.getMatricula()));
         JButton btnLogout = new JButton("Sair");
@@ -27,7 +26,6 @@ public class TelaAluno extends JPanel {
         topPanel.add(btnLogout);
         add(topPanel, BorderLayout.NORTH);
 
-        // Tabela de Editais Disponíveis
         String[] colunas = {"ID", "Início", "Fim", "Disciplinas"};
         modeloTabela = new DefaultTableModel(colunas, 0) {
             public boolean isCellEditable(int row, int col) { return false; }
@@ -35,7 +33,6 @@ public class TelaAluno extends JPanel {
         tabelaEditais = new JTable(modeloTabela);
         add(new JScrollPane(tabelaEditais), BorderLayout.CENTER);
 
-        // Botão de Inscrição
         JButton btnInscrever = new JButton("Inscrever-se no Edital Selecionado");
         btnInscrever.addActionListener(e -> abrirInscricao());
         add(btnInscrever, BorderLayout.SOUTH);
@@ -56,7 +53,6 @@ public class TelaAluno extends JPanel {
         }
     }
 
-    // --- Lógica de Inscrição (Requisito 9) ---
     private void abrirInscricao() {
         int row = tabelaEditais.getSelectedRow();
         if (row == -1) {
@@ -65,11 +61,8 @@ public class TelaAluno extends JPanel {
         }
         Edital edital = sistema.getEditais().get(row);
 
-        // 1. Escolher a disciplina
-        // Converte a lista de disciplinas em um Array para o ComboBox
         Disciplina[] opcoes = edital.getDisciplinas().toArray(new Disciplina[0]);
         
-        // Custom renderer para mostrar o nome da disciplina no ComboBox
         JComboBox<Disciplina> comboDisc = new JComboBox<>(opcoes);
         comboDisc.setRenderer(new DefaultListCellRenderer() {
             @Override
@@ -82,7 +75,6 @@ public class TelaAluno extends JPanel {
             }
         });
 
-        // 2. Pedir dados (CRE e Nota)
         JPanel panel = new JPanel(new GridLayout(3, 2));
         JTextField txtCre = new JTextField();
         JTextField txtNota = new JTextField();
@@ -103,7 +95,6 @@ public class TelaAluno extends JPanel {
                 edital.adicionarInscricao(novaInscricao);
                 
                 JOptionPane.showMessageDialog(this, "Inscrição realizada com sucesso!");
-                // Aqui você deve chamar sistema.salvarDados() se não for automático
                 
             } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(this, "Digite apenas números válidos (use ponto para decimal).");

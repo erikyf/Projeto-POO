@@ -18,15 +18,11 @@ public class Inscricao implements Serializable, Comparable<Inscricao> {
         this.notaDisciplina = notaDisciplina;
     }
 
-    // Lógica principal de cálculo 
     public void calcularPontuacao(double pesoCre, double pesoNota) {
         this.pontuacaoFinal = (this.creAluno * pesoCre) + (this.notaDisciplina * pesoNota);
     }
 
-    // Implementação para ordenar as listas (Ranking) [cite: 39]
-    @Override
     public int compareTo(Inscricao outra) {
-        // Ordem decrescente (maior nota primeiro)
         return Double.compare(outra.pontuacaoFinal, this.pontuacaoFinal);
     }
 

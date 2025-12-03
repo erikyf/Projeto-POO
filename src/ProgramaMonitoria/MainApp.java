@@ -8,7 +8,6 @@ public class MainApp extends JFrame {
     private JPanel mainPanel;
     private CardLayout cardLayout;
 
-    // Identificadores das telas
     private static final String TELA_LOGIN = "LOGIN";
     private static final String TELA_COORD = "COORD";
     private static final String TELA_ALUNO = "ALUNO";
@@ -21,29 +20,25 @@ public class MainApp extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        // Configuração do CardLayout (Gerenciador de Telas)
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
 
-        // Adiciona as telas ao "baralho"
         mainPanel.add(criarPainelLogin(), TELA_LOGIN);
-        // As telas de usuário são criadas dinamicamente após o login para carregar dados atualizados
         
         add(mainPanel);
         
-        // Verifica primeiro acesso (Requisito 10)
         verificarPrimeiroAcesso();
     }
 
     private void verificarPrimeiroAcesso() {
         if (!sistema.existeCoordenador()) {
             JOptionPane.showMessageDialog(this, "Bem-vindo! Nenhum coordenador detectado.\nCrie a conta de Administrador.");
-            cadastrarUsuario(true); // true = é coordenador
+            cadastrarUsuario(true); 
         }
     }
 
     private JPanel criarPainelLogin() {
-        JPanel panel = new JPanel(new GridBagLayout()); // Centraliza tudo
+        JPanel panel = new JPanel(new GridBagLayout()); 
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(5, 5, 5, 5);
         gbc.fill = GridBagConstraints.HORIZONTAL;
@@ -53,7 +48,6 @@ public class MainApp extends JFrame {
         JButton btnLogin = new JButton("Entrar");
         JButton btnCadastro = new JButton("Cadastrar Aluno");
 
-        // Layout do formulário
         gbc.gridx = 0; gbc.gridy = 0; panel.add(new JLabel("E-mail:"), gbc);
         gbc.gridx = 1; panel.add(txtEmail, gbc);
         
@@ -66,7 +60,6 @@ public class MainApp extends JFrame {
         gbc.gridy = 3; 
         panel.add(btnCadastro, gbc);
 
-        // Ações
         btnLogin.addActionListener(e -> {
             try {
                 Usuario u = sistema.fazerLogin(txtEmail.getText(), new String(txtSenha.getPassword()));
@@ -76,13 +69,12 @@ public class MainApp extends JFrame {
             }
         });
 
-        btnCadastro.addActionListener(e -> cadastrarUsuario(false)); // false = aluno
+        btnCadastro.addActionListener(e -> cadastrarUsuario(false)); 
 
         return panel;
     }
 
     private void cadastrarUsuario(boolean isCoordenador) {
-        // Diálogo simples para cadastro
         JDialog d = new JDialog(this, "Cadastro de " + (isCoordenador ? "Coordenador" : "Aluno"), true);
         d.setLayout(new GridLayout(0, 2));
         d.setSize(300, 250);
@@ -119,11 +111,9 @@ public class MainApp extends JFrame {
 
     private void navegarParaAreaUsuario(Usuario u) {
         if (u instanceof Coordenador) {
-            // Cria e adiciona o painel do coordenador
             mainPanel.add(new TelaCoordenador(sistema, (Coordenador) u, this), TELA_COORD);
             cardLayout.show(mainPanel, TELA_COORD);
         } else {
-            // Cria e adiciona o painel do aluno
             mainPanel.add(new TelaAluno(sistema, (Aluno) u, this), TELA_ALUNO);
             cardLayout.show(mainPanel, TELA_ALUNO);
         }

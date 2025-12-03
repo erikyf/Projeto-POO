@@ -13,7 +13,6 @@ import javax.mail.internet.MimeMessage;
 public class JavaMailApp {
   public static void main(String[] args) {
     Properties props = new Properties();
-    /** Parâmetros de conexão com servidor Gmail */
     props.put("mail.smtp.host", "smtp.gmail.com");
     props.put("mail.smtp.socketFactory.port", "465");
     props.put("mail.smtp.socketFactory.class",
@@ -26,26 +25,23 @@ public class JavaMailApp {
            protected PasswordAuthentication getPasswordAuthentication()
            {
                  return new PasswordAuthentication("deverikyfarias@gmail.com",
-                 "NE2906@g");
+                 "iwpthokucciikcpm");
            }
       });
 
-    /** Ativa Debug para sessão */
     session.setDebug(true);
 
     try {
 
       Message message = new MimeMessage(session);
       message.setFrom(new InternetAddress("deverikyfarias@gmail.com"));
-      //Remetente
-
-      Address[] toUser = InternetAddress //Destinatário(s)
+      
+      Address[] toUser = InternetAddress 
                  .parse("erikyf@gmail.com");
 
       message.setRecipients(Message.RecipientType.TO, toUser);
-      message.setSubject("Enviando email com JavaMail");//Assunto
+      message.setSubject("Enviando email com JavaMail");
       message.setText("Enviei este email utilizando JavaMail com minha conta GMail!");
-      /**Método para enviar a mensagem criada*/
       Transport.send(message);
 
       System.out.println("Feito!!!");

@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Edital implements Serializable {
-    private long id; // Sugestão do documento [cite: 63]
+    private long id; 
     private LocalDate dataInicio;
     private LocalDate dataFim;
     private double pesoCre;
@@ -18,7 +18,7 @@ public class Edital implements Serializable {
 
     public Edital(LocalDate dataInicio, LocalDate dataFim, double pesoCre, double pesoNota) throws MonitoriaException {
         if (pesoCre + pesoNota != 1.0) {
-            throw new MonitoriaException("A soma dos pesos deve ser igual a 1.0"); // [cite: 23]
+            throw new MonitoriaException("A soma dos pesos deve ser igual a 1.0"); 
         }
         this.id = System.currentTimeMillis();
         this.dataInicio = dataInicio;
@@ -42,19 +42,16 @@ public class Edital implements Serializable {
         this.inscricoes.add(i);
     }
 
-    // Calcula resultado de todos os inscritos
     public void processarResultados() {
         for (Inscricao i : inscricoes) {
             i.calcularPontuacao(this.pesoCre, this.pesoNota);
         }
-        // Ordena a lista geral baseada na nota (usando o compareTo da Inscricao)
         java.util.Collections.sort(inscricoes); 
     }
 
     public List<Disciplina> getDisciplinas() { return disciplinas; }
     public List<Inscricao> getInscricoes() { return inscricoes; }
     public long getId() { return id; }
-    // Getters para datas, etc...
     public LocalDate getDataInicio() {
         return dataInicio;
     }

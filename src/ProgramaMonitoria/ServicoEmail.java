@@ -8,8 +8,8 @@ public class ServicoEmail {
     // Configurações do servidor (Exemplo com Gmail)
     private static final String HOST = "smtp.gmail.com";
     private static final String PORTA = "587";
-    private static final String USUARIO = "seu_email@gmail.com"; // Coloque seu e-mail aqui
-    private static final String SENHA = "sua_senha_de_app"; // Coloque sua Senha de App aqui
+    private static final String USUARIO = "deverikyfarias@gmail.com"; 
+    private static final String SENHA = "iwpthokucciikcpm"; 
 
     public static void enviarEmail(String destinatario, String assunto, String mensagemTexto) throws Exception {
         // 1. Configuração das propriedades do servidor SMTP

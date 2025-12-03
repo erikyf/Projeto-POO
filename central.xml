@@ -1,56 +1,39 @@
-<CentralDeInformacoes>
-  <todosOsAlunos>
-    <Aluno>
-      <nome>Eriky</nome>
-      <sexo>MASCULINO</sexo>
-      <matricula>1234</matricula>
+<sistema>
+  <usuarios>
+    <coordenador>
+      <nome>coordTeste</nome>
       <email>deverikyfarias@gmail.com</email>
       <senha>1234</senha>
-    </Aluno>
-  </todosOsAlunos>
-  <todosOsEditais>
-    <Edital>
-      <id>1763513224275</id>
-      <numero>01/2025</numero>
-      <dataInicio>2025-12-05</dataInicio>
-      <dataFim>2025-12-06</dataFim>
+    </coordenador>
+    <aluno>
+      <nome>alunoTeste</nome>
+      <email>deverikyfarias@gmail.com</email>
+      <senha>1234</senha>
+      <matricula>12345678</matricula>
+    </aluno>
+    <aluno>
+      <nome>aluno1</nome>
+      <email>erikyf@gmail.com</email>
+      <senha>1234</senha>
+      <matricula>12345678</matricula>
+    </aluno>
+  </usuarios>
+  <editais>
+    <edital>
+      <id>1764782151304</id>
+      <dataInicio>2025-02-01</dataInicio>
+      <dataFim>2026-02-20</dataFim>
+      <pesoCre>0.7</pesoCre>
+      <pesoNota>0.3</pesoNota>
       <disciplinas>
-        <Disciplina>
+        <disciplina>
           <nome>POO</nome>
-          <vagas>2</vagas>
-          <inscritos/>
-        </Disciplina>
+          <vagasRemuneradas>1</vagasRemuneradas>
+          <vagasVoluntarias>0</vagasVoluntarias>
+        </disciplina>
       </disciplinas>
-    </Edital>
-    <Edital>
-      <id>1763513277699</id>
-      <numero>02/2025</numero>
-      <dataInicio>2025-11-17</dataInicio>
-      <dataFim>2025-11-19</dataFim>
-      <disciplinas>
-        <Disciplina>
-          <nome>BD1</nome>
-          <vagas>1</vagas>
-          <inscritos>
-            <Aluno reference="../../../../../../todosOsAlunos/Aluno"/>
-          </inscritos>
-        </Disciplina>
-      </disciplinas>
-    </Edital>
-    <Edital>
-      <id>1763513460105</id>
-      <numero>03/2025</numero>
-      <dataInicio>2025-11-17</dataInicio>
-      <dataFim>2025-11-18</dataFim>
-      <disciplinas>
-        <Disciplina>
-          <nome>BD2</nome>
-          <vagas>2</vagas>
-          <inscritos>
-            <Aluno reference="../../../../../../todosOsAlunos/Aluno"/>
-          </inscritos>
-        </Disciplina>
-      </disciplinas>
-    </Edital>
-  </todosOsEditais>
-</CentralDeInformacoes>
+      <inscricoes/>
+      <encerrado>false</encerrado>
+    </edital>
+  </editais>
+</sistema>
